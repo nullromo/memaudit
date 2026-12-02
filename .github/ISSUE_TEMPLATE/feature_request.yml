@@ -1,0 +1,23 @@
+name: Feature request
+description: Suggest something memaudit could show or do
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What you want to know or do
+      description: The question you want answered, or the task that's hard to do today.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: Your idea
+      description: How memaudit could help. A sketch of the drawing is welcome.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives you've considered
+      description: Other tools, flags, or workarounds you've tried.

@@ -1,0 +1,55 @@
+name: Bug report
+description: Something memaudit shows or does is wrong
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: >-
+        For drawing problems (stray pixels, misaligned labels, wrong colors),
+        attach a screenshot.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Run `memaudit --pane` inside tmux
+        2. Resize the window
+        3. ...
+  - type: textarea
+    id: output
+    attributes:
+      label: Output of `memaudit --no-watch --plain`
+      description: >-
+        Group labels come from your folder and Docker container names. Edit out
+        anything private, or check whether `memaudit --demo` shows the problem
+        too.
+      render: text
+  - type: input
+    id: terminal
+    attributes:
+      label: Terminal and font
+      description: The drawing depends on how the terminal draws sextant characters.
+      placeholder: Windows Terminal 1.23, Consolas Nerd Font 11pt
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Output of these commands
+      value: |
+        uname -r:
+        python3 --version:
+        tmux -V:
+        git rev-parse --short HEAD (in the memaudit checkout):
+      render: text
