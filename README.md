@@ -43,7 +43,7 @@ memaudit                 # live view, redrawn every second
 memaudit --no-watch      # print once (also what a pipe gets)
 memaudit --interval 2    # redraw every 2 seconds (minimum 0.5)
 memaudit --pane          # open the live view in a tmux pane beside this one
-memaudit --palette       # show the group color order
+memaudit --palette       # show a random group color order (shuffled every run)
 memaudit --demo          # made-up numbers, for screenshots
 memaudit --plain         # no colors
 ```

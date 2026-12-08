@@ -13,6 +13,7 @@ import argparse
 import datetime
 import math
 import os
+import random
 import re
 import shlex
 import shutil
@@ -42,10 +43,10 @@ COLORS = {
     "orange": (255, 158, 100), "sky": (125, 207, 255),
 }
 GREEN, AMBER, RED = COLORS["green"], COLORS["amber"], COLORS["red"]
-# The first frame hands these out biggest first, so neighbors in the list end
-# up as neighbors in the bars and similar hues are kept apart; after that, a
-# group keeps its color while it is shown (see pin_colors).
-PALETTE_ORDER = ("blue", "purple", "green", "amber", "red", "teal", "orange", "sky")
+PALETTE_NAMES = ("blue", "purple", "green", "amber", "red", "teal", "orange", "sky")
+# Shuffled once per run. The first frame hands these out biggest first; after
+# that, a group keeps its color while it is shown (see pin_colors).
+PALETTE_ORDER = tuple(random.sample(PALETTE_NAMES, len(PALETTE_NAMES)))
 PALETTE = [COLORS[n] for n in PALETTE_ORDER]
 PIN_COLORS = True  # False: hand colors out by size on every frame
 PIE_CHARS = "█#@%&$*="
@@ -930,7 +931,7 @@ def render(max_height=None, interval=None, demo=False):
     now = datetime.datetime.now()
     clock = f"{now:%M:%S}" if interval else f"{now:%M}"
     stamp = f"{now:%a %b} {now.day} · {now.hour % 12 or 12}:{clock} {'a.m.' if now.hour < 12 else 'p.m.'}"
-    title = paint(PALETTE[0], "▍") + paint(FG, " MEMAUDIT", bold=True)
+    title = paint(COLORS["blue"], "▍") + paint(FG, " MEMAUDIT", bold=True)
     out.append("  " + pad(title, inner - len(stamp)) + paint(MUTED, stamp))
     out.append("  " + rule(inner))
     out.append("")
@@ -1093,7 +1094,7 @@ def palette_view():
     taken = {g["color"]: g for g in composition(meminfo(), build_groups())[1]}
     sw = lambda rgb, ch="█": ch * 6 if PLAIN else paint(rgb, ch * 6)
     out = ["", "  " + paint(FG, "COLOR PREFERENCES", bold=True)
-           + paint(DIM, "   biggest group takes #1, next takes #2, …; the live view keeps them"), ""]
+           + paint(DIM, "   shuffled every run; biggest group takes #1, next takes #2, …; the live view keeps them"), ""]
     for i, name in enumerate(PALETTE_ORDER, 1):
         rgb = COLORS[name]
         g = taken.get(rgb)
@@ -1126,7 +1127,7 @@ def main():
     parser.add_argument("--pane", action="store_true",
                         help="open the live view in a tmux pane beside this one, or restart the open one")
     parser.add_argument("--palette", action="store_true",
-                        help="show the group color order and which group has each color")
+                        help="show a random group color order (each run shuffles it) and which group has each color")
     parser.add_argument("--demo", action="store_true",
                         help="draw made-up numbers instead of this machine's (for screenshots)")
     parser.add_argument("--plain", action="store_true",

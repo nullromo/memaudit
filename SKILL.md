@@ -61,6 +61,6 @@ source of truth; `install.sh` there sets up both symlinks.
 
 The look was tuned by eye with the user; the knobs are constants at the top of
 the script (`PIE_ROWS`, `PIE_HOLE`, `PIE_WIDTH_FACTOR`, `SWAP_GRADIENT`,
-`CPU_GRADIENT`, `PALETTE_ORDER`). `WT_RE`, `REPO_RE`, `CHECKOUT_RE`, and
+`CPU_GRADIENT`, `PALETTE_NAMES`). `WT_RE`, `REPO_RE`, `CHECKOUT_RE`, and
 `CONTAINER_WT_RE` match this machine's worktree, checkout, and container naming;
 adjust them when groups come out wrong.
